@@ -12,6 +12,8 @@ This repo contains a take-home assignment for a Software Engineering Intern cand
 
 👉 **[Read the Problem Statement](./Problem_Statement.md)**
 
-New to Git/GitHub? Start with **[Setup Guidelines](./SetupGuidelines.md)** for step-by-step instructions on forking this repo, committing your work, and opening a Pull Request to submit it.
+New to Git/GitHub? Start with **[Setup Guidelines](./SetupGuidelines.md)** for step-by-step instructions on creating your own repo from this template, committing your work, and submitting it.
+
+> Candidates: please use the **Use this template** button rather than forking.
 
 Sample data illustrating what device/reading data looks like is in [`sample-data/`](./sample-data).

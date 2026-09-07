@@ -2,9 +2,9 @@
 
 If you haven't used Git/GitHub much before, this doc walks you through everything you need for this assignment, step by step. Don't worry about getting it perfect — the goal is just to get your work committed and pushed so we can review it.
 
-**The short version:** fork this repo to your own GitHub account, do all your work there, then open a Pull Request back to us when you're done.
+**The short version:** use this repo as a template to create your own repo, do all your work there, and send us the link when you're done.
 
-> **Please do not push branches directly to this repo.** You won't have write access anyway — all your work belongs in *your* fork.
+> **Please don't fork this repo or open a Pull Request against it.** Use the **Use this template** button instead (step 2). This gives you a clean, standalone repo of your own — your work stays yours, and it isn't mixed in with anyone else's.
 
 ## 1. Install Git
 
@@ -22,36 +22,28 @@ git --version
 
 You'll also need a free GitHub account — sign up at [github.com](https://github.com) if you don't have one.
 
-## 2. Fork the Repo
-
-A "fork" is your own personal copy of a repo, under your own GitHub account. You can push to it freely without affecting the original.
+## 2. Create Your Repo From This Template
 
 1. Go to the repo on GitHub: `https://github.com/Rohanmrao/kangasys-intern-take-home`
-2. Click the **Fork** button (top right)
-3. Leave the settings as they are and click **Create fork**
+2. Click the green **Use this template** button (top right) → **Create a new repository**
+3. Give it a name — something like `device-monitoring-service`
+4. Set visibility to **Public** (simplest), or **Private** if you'd rather — see step 7 about giving us access
+5. Click **Create repository**
 
-You'll land on your own copy, at a URL like `https://github.com/YOUR-USERNAME/kangasys-intern-take-home`.
+You now have your own repo, pre-loaded with the problem statement and sample data, at `https://github.com/YOUR-USERNAME/device-monitoring-service`.
 
-## 3. Clone *Your Fork*
+## 3. Clone Your Repo
 
-This downloads your fork to your machine. Note the URL uses **your** username, not ours.
-
-```bash
-git clone https://github.com/YOUR-USERNAME/kangasys-intern-take-home.git
-cd kangasys-intern-take-home
-```
-
-## 4. Create a Branch in Your Fork
-
-Inside your fork, make a branch to work on. This keeps your work tidy and makes the Pull Request clean at the end.
+This downloads your repo to your machine. Note the URL uses **your** username.
 
 ```bash
-git checkout -b device-monitoring-service
+git clone https://github.com/YOUR-USERNAME/device-monitoring-service.git
+cd device-monitoring-service
 ```
 
-Branch name doesn't need to be exact — just something clear.
+## 4. Do Your Work, Commit as You Go
 
-## 5. Do Your Work, Commit as You Go
+You can work directly on `main`/`master` in your own repo — it's yours. (If you prefer to work on branches, go right ahead; that's good practice and we won't mark you down for it either way.)
 
 Don't wait until everything is done to make one giant commit. Commit as you make progress — after setting up the project skeleton, after each feature, after adding tests, etc. We'll be reviewing your commit history too, so a series of small, sensible commits tells us more about how you worked than one big dump at the end.
 
@@ -69,38 +61,29 @@ git add .
 # commit with a short, clear message
 git commit -m "Add device CRUD endpoints"
 
-# push your branch to your fork
-git push origin device-monitoring-service
+# push to GitHub
+git push
 ```
 
-The first time you push a new branch, Git may ask you to run:
+## 5. Keep Pushing
 
-```bash
-git push --set-upstream origin device-monitoring-service
-```
+Push regularly — don't just push once at the very end. Pushing as you go means that if something goes wrong on your machine, your work is safe, and it lets us see how the solution came together. There's no such thing as "too many commits."
 
-After that, `git push` on its own is enough.
+## 6. Don't Commit Junk
 
-## 6. Keep Pushing
+Add a `.gitignore` early so you don't commit things that shouldn't be in version control — virtual environments (`.venv/`), `node_modules/`, local database files, `.env` files with secrets, build output. GitHub has ready-made templates for most languages.
 
-Push regularly — don't just push once at the very end. Pushing as you go means that if something goes wrong on your machine, your work is safe, and it lets us see how the solution came together over the 3 days. There's no such thing as "too many commits."
+**Never commit secrets** — API keys, passwords, AWS credentials. If you use any, load them from environment variables and document what's needed in your README.
 
-## 7. Open a Pull Request When You're Done
+## 7. Submitting Your Work
 
-A Pull Request (PR) is how you formally submit your work back to us. **This is your submission.**
+When you're done (or time's up):
 
-1. Push your final commits (see above)
-2. Go to your fork on GitHub — you'll usually see a banner saying *"Compare & pull request"*. Click it. (If you don't see it, go to the **Pull requests** tab and click **New pull request**.)
-3. Make sure the direction is right:
-   - **base repository:** `Rohanmrao/kangasys-intern-take-home`, **base:** `master`
-   - **head repository:** `YOUR-USERNAME/kangasys-intern-take-home`, **compare:** `device-monitoring-service`
-4. Give it a clear title (e.g. *"Device Monitoring Service — Your Name"*)
-5. In the description, add a short summary: what you built, what you'd do with more time, and any assumptions you made
-6. Click **Create pull request**
+1. Make sure everything is committed and pushed
+2. Send us the link to your repo
+3. **If your repo is private**, add us as a collaborator so we can actually see it: your repo → **Settings** → **Collaborators** → **Add people** → `Rohanmrao`
 
-Don't worry about merging it — we'll take it from there. You can keep pushing commits to your branch after opening the PR; they'll show up on the PR automatically, so feel free to open it early if you like.
-
-**Important:** keep your fork public (or add us as a collaborator) so we can actually see the code.
+In your README, include a short summary: what you built, how to run it (including how to start the reading simulator), what you'd do with more time, and any assumptions you made.
 
 ## 8. Questions? Raise a GitHub Issue
 
@@ -122,10 +105,11 @@ We'll reply on the issue thread.
 | Stage a file | `git add <file>` |
 | Stage everything | `git add .` |
 | Commit staged changes | `git commit -m "message"` |
-| Push your branch | `git push origin <branch-name>` |
+| Push your work | `git push` |
+| See your commit history | `git log --oneline` |
 | Switch branches | `git checkout <branch-name>` |
 | Create + switch to a new branch | `git checkout -b <branch-name>` |
 
 ## Recap
 
-1. **Fork** our repo → 2. **Clone** your fork → 3. **Branch** → 4. **Commit & push** as you go → 5. **Open a PR** back to us
+1. **Use this template** → your own repo → 2. **Clone** it → 3. **Commit & push** as you go → 4. **Send us the link**
